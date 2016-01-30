@@ -1,19 +1,71 @@
-Mise en place de Jenkins
-==
+#__Mise en place de Jenkins__
+
 ***
 
 ####1. Mise en place
 	A. Installation de Jenkins
-	B. Installation des outils sur le VM
+
 ####2. Configuration de Jenkins
 	A. Installation des plugins Jenkins nécessaires
 	B. Configuration générale
 	C. Configuration Git
-	D. Mise en place et configuration d'un "Esclave"  
+	D. Mise en place et configuration d'un "Esclave"
+####3. Configuration de la VM
+	A.  Installation des outils de la VM
+	B.	Configuration générale  
 	
+***
 
+###1. Mise en place
+#####A. Installation de Jenkins
+	
+Pour installer  __Jenkins__ sur un environnement Linux, il faut utiliser :
+> sudo apt-get install jenkins
 
+Pour mettre à jour Jenkins : 
 
+> aptitude update
+> aptitude install jenkins
+
+Lors de l'installation, Jenkins est accessible via le port __8080__  de votre serveur, s'il n'est pas déjà utilisé... 
+donc pour y accéder :  
+
+>`<nom de l'hôte>:8080`
+
+L'interface devrait s'afficher. Vous êtes pret pour configurer __Jenkins__.
+
+###2. Configuration de Jenkins
+####A. Installation des plugins Jenkins nécessaires
+
+Pour installer les plugins nécessaires à Jenkins, il faut se rendre dans le configuration de jenkins.
+Pour cela, cliquer sur "Adminstrer Jenkins", puis "Gestion des plugins". 
+
+Lors de la première utilisation, il y a des chances qu'il faille mettre à jour les plugins natifs de Jenkins.
+Nous allons lister les principaux plugins dont Jenkins a besoin afin de pouvoir construire des projets PHP.
+
+>-  __Phing__ => Compilateur de projets PHP (Ant utilisé nativement)
+-  __SSH Slaves Plugin__ => Permet de gérer un build sur un environnement LINUX à partir d'un Jenkins installé sur un WINDOWS via SSH
+-  __Git plugin__ => Permet de communiquer avec un repository GIT
+
+####B. Configuration générale
+####C. Configuration Git
+####D. Mise en place et configuration d'un "Esclave"
+Afin de pouvoir crée un __"Build"__ d'un projet sur une machine __LINUX__, mais à partir d'un _Jenkins_ installé sur un serveur __WINDOWS__, il faut créer un "Esclave".
+
+Pour cela, se rendre dans l'adminstration Jenkins, et cliquer sur ___"Gérer les noeuds"___.
+On voit qu'il y a un maître présent, qui le noeud natif de Jenkins.
+
+Pour créer un esclave, il suffit de cliquer sur __"Créer un nœud"__, ensuite saisir le nom du nœud en question et choisir __"Esclave passif"__.
+
+Ensuite configurer comme ci-dessous : 
+
+ - Répertoire de travail distant : /var/jenkins
+ - Étiquettes : Indispensable pour assigner un projet à un esclave
+ - Méthode de lancement : Launch slave agents on UNIX machines via SSH (Ensuite saisir les informations pour se connecter à la machine LINUX, ne pas oublier de saisir les credentials(identifiants)
+ 
+ - List item
+
+ 
 Welcome to StackEdit!
 ===================
 
